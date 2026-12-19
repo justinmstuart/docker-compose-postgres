@@ -8,7 +8,7 @@ This project uses Docker Compose to set up a PostgreSQL database.
 ## Prerequisites
 
 - Docker
-- Docker Compose
+- Docker Compose (v2, using `docker compose`)
 
 ## Makefile Commands
 
@@ -33,11 +33,11 @@ Port: 5432
 
 Create `.env` file in root of project.
 
-```
-#Docker Container
-POSTGRES_CONTAINER_NAME: your_container_name
+```env
+# Docker Container
+POSTGRES_CONTAINER_NAME=your_container_name
 
 # DB
-POSTGRES_USER: your_username
-POSTGRES_PASSWORD: your_password
+POSTGRES_USER=your_username
+POSTGRES_PASSWORD=your_password
 ```
