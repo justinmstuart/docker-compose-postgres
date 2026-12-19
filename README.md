@@ -44,4 +44,4 @@ POSTGRES_PASSWORD=your_password
 
 ## Maintenance
 
-Dependabot is configured in `.github/dependabot.yml` for GitHub Actions updates. The PostgreSQL base image is pinned in `docker-compose.yml` (`postgres:17`); Dependabot's Docker ecosystem does not scan Compose-only repositories, so bump the pinned tag manually when needed and verify the change with `make clean && make start` and a query against the seeded `test` table.
+Dependabot is configured in `.github/dependabot.yml` for GitHub Actions updates and Docker Compose image tags. It opens weekly version-update PRs for the PostgreSQL image pinned in `docker-compose.yml` (`postgres:17`). Dependabot does not support security updates for the `docker-compose` ecosystem, so watch PostgreSQL security advisories and bump the pinned tag manually when a security release requires it. Verify any image change with `make clean && make start` and a query against the seeded `test` table.
