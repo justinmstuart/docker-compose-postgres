@@ -41,3 +41,7 @@ POSTGRES_CONTAINER_NAME=your_container_name
 POSTGRES_USER=your_username
 POSTGRES_PASSWORD=your_password
 ```
+
+## Maintenance
+
+Dependabot is configured in `.github/dependabot.yml` for GitHub Actions updates and Docker Compose image tags. It opens weekly version-update PRs for the PostgreSQL image pinned in `docker-compose.yml` (`postgres:17`). Dependabot does not support security updates for the `docker-compose` ecosystem, so watch PostgreSQL security advisories and bump the pinned tag manually when a security release requires it. Verify any image change with `make clean && make start` and a query against the seeded `test` table.

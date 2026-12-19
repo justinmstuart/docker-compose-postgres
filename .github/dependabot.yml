@@ -1,0 +1,25 @@
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "docker-compose"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+
+  # Tracks the PostgreSQL image tag pinned in docker-compose.yml (postgres:17).
+  # Dependabot supports version updates for Compose images but not security
+  # updates; review PostgreSQL security advisories and bump the tag manually
+  # when needed, then verify with `make clean && make start`.
