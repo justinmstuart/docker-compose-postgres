@@ -9,8 +9,10 @@ This project uses Docker Compose to set up a PostgreSQL database.
 
 ```bash
 make start
-docker compose exec database psql -U "$POSTGRES_USER" -d test_db -c "SELECT * FROM test;"
+docker compose exec database sh -c 'psql -U "$POSTGRES_USER" -d test_db -c "SELECT * FROM test;"'
 ```
+
+`make start` reads `.env` for Compose interpolation but does not export those variables into your shell. Running `psql` through `sh -c` inside the container evaluates `$POSTGRES_USER` from the container's environment. The outer command uses single quotes so your host shell does not expand it first.
 
 ![Terminal demo: docker compose starts the postgres:17 container, docker compose ps shows it running, and psql returns the two seeded rows from the test table](docs/demo.png)
 
