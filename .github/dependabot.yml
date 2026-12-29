@@ -19,7 +19,8 @@ updates:
     commit-message:
       prefix: "chore"
 
-  # Tracks the PostgreSQL image tag pinned in docker-compose.yml (postgres:17).
+  # Tracks the PostgreSQL image tag pinned in docker-compose.yml (postgres:19).
   # Dependabot supports version updates for Compose images but not security
   # updates; review PostgreSQL security advisories and bump the tag manually
-  # when needed, then verify with `make clean && make start`.
+  # when needed. Verify with `make clean && make start`; major version upgrades
+  # may also require volume layout and data migration changes (see README).

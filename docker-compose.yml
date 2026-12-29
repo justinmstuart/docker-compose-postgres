@@ -1,6 +1,6 @@
 services:
   database:
-    image: 'postgres:17'
+    image: 'postgres:19'
     container_name: ${POSTGRES_CONTAINER_NAME}
     ports:
       - 127.0.0.1:5432:5432
@@ -13,7 +13,7 @@ services:
     networks:
       - postgres-network
     volumes:
-      - ${PWD}/db-data/:/var/lib/postgresql/data/
+      - ${PWD}/db-data:/var/lib/postgresql
       - ${PWD}/init.sql:/docker-entrypoint-initdb.d/init.sql
 
 networks: 
